@@ -1,0 +1,196 @@
+/* ============================================================
+   Complaint Management System – Custom Styles
+   ============================================================ */
+
+/* ── Root & Body ── */
+:root {
+  --primary: #0d6efd;
+  --radius: 0.75rem;
+}
+
+body {
+  background-color: #f4f6fb;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main.container {
+  flex: 1;
+}
+
+/* ── Navbar ── */
+.navbar {
+  box-shadow: 0 2px 12px rgba(13, 110, 253, 0.15);
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+  letter-spacing: -0.3px;
+}
+
+/* ── Avatar Circle ── */
+.avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255,255,255,0.4);
+}
+
+.avatar-sm {
+  width: 30px;
+  height: 30px;
+  background: #e9ecef;
+  color: #495057;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Cards ── */
+.card {
+  border-radius: var(--radius) !important;
+}
+
+/* ── Stat Cards ── */
+.stat-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin: 0 auto;
+}
+
+/* Soft background helpers */
+.bg-primary-soft   { background: rgba(13, 110, 253, 0.12); }
+.bg-secondary-soft { background: rgba(108, 117, 125, 0.12); }
+.bg-success-soft   { background: rgba(25, 135, 84, 0.12); }
+.bg-warning-soft   { background: rgba(255, 193, 7, 0.15); }
+.bg-danger-soft    { background: rgba(220, 53, 69, 0.12); }
+.bg-info-soft      { background: rgba(13, 202, 240, 0.12); }
+
+/* ── Tables ── */
+.table th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6c757d;
+  border-bottom-width: 1px;
+}
+
+.table td {
+  font-size: 0.9rem;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(13, 110, 253, 0.04);
+}
+
+/* ── Badges ── */
+.badge {
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.35em 0.65em;
+}
+
+/* ── Buttons ── */
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.btn-lg {
+  padding: 0.65rem 1.25rem;
+  font-size: 1rem;
+}
+
+/* ── Forms ── */
+.form-control,
+.form-select {
+  border-radius: 0.5rem;
+  border-color: #dee2e6;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* ── Auth pages ── */
+.auth-icon {
+  display: inline-block;
+}
+
+/* ── Alerts ── */
+.alert {
+  border-radius: var(--radius);
+  border: none;
+  font-size: 0.9rem;
+}
+
+/* ── Progress bars ── */
+.progress {
+  border-radius: 100px;
+}
+
+/* ── Pagination ── */
+.pagination .page-link {
+  border-radius: 0.4rem !important;
+  margin: 0 2px;
+  font-size: 0.85rem;
+}
+
+/* ── Footer ── */
+.footer {
+  font-size: 0.83rem;
+}
+
+/* ── Card header ── */
+.card-header {
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+}
+
+/* ── Dropdown ── */
+.dropdown-menu {
+  border-radius: var(--radius);
+  border: none;
+  font-size: 0.9rem;
+}
+
+/* ── Responsive tweaks ── */
+@media (max-width: 576px) {
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+  h2.fw-bold { font-size: 1.5rem; }
+}

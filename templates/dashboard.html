@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Welcome header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold mb-0">Hello, {{ current_user.username }} 👋</h3>
+    <p class="text-muted mb-0">Here's a summary of your complaints</p>
+  </div>
+  <a href="{{ url_for('user.create_complaint') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle me-1"></i>New Complaint
+  </a>
+</div>
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="stat-icon bg-primary-soft mb-2">
+          <i class="bi bi-card-list text-primary"></i>
+        </div>
+        <h2 class="fw-bold mb-0">{{ stats.total }}</h2>
+        <p class="text-muted small mb-0">Total</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="stat-icon bg-secondary-soft mb-2">
+          <i class="bi bi-hourglass text-secondary"></i>
+        </div>
+        <h2 class="fw-bold mb-0">{{ stats.pending }}</h2>
+        <p class="text-muted small mb-0">Pending</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="stat-icon bg-info-soft mb-2">
+          <i class="bi bi-arrow-repeat text-info"></i>
+        </div>
+        <h2 class="fw-bold mb-0">{{ stats.in_progress }}</h2>
+        <p class="text-muted small mb-0">In Progress</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="stat-icon bg-success-soft mb-2">
+          <i class="bi bi-check-circle text-success"></i>
+        </div>
+        <h2 class="fw-bold mb-0">{{ stats.resolved }}</h2>
+        <p class="text-muted small mb-0">Resolved</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Complaints -->
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+    <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history me-2 text-primary"></i>Recent Complaints</h5>
+    <a href="{{ url_for('user.complaints') }}" class="btn btn-sm btn-outline-primary">View All</a>
+  </div>
+  <div class="card-body p-0">
+    {% if complaints %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in complaints %}
+            <tr>
+              <td class="text-muted small">{{ c.id }}</td>
+              <td>
+                <a href="{{ url_for('user.view_complaint', complaint_id=c.id) }}"
+                   class="text-decoration-none fw-semibold text-dark">{{ c.title | truncate(50) }}</a>
+              </td>
+              <td><span class="badge bg-light text-dark border">{{ c.category }}</span></td>
+              <td><span class="badge bg-{{ c.priority_badge }}">{{ c.priority }}</span></td>
+              <td><span class="badge rounded-pill bg-{{ c.status_badge }}">{{ c.status }}</span></td>
+              <td class="text-muted small">{{ c.created_at.strftime('%d %b %Y') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-inbox display-4 d-block mb-3"></i>
+        <p>You haven't submitted any complaints yet.</p>
+        <a href="{{ url_for('user.create_complaint') }}" class="btn btn-primary">Submit First Complaint</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

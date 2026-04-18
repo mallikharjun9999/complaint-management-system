@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="fw-bold mb-0">My Complaints</h4>
+    <p class="text-muted small mb-0">Track and manage all your complaints</p>
+  </div>
+  <a href="{{ url_for('user.create_complaint') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle me-1"></i>New Complaint
+  </a>
+</div>
+
+<!-- Filters -->
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body">
+    <form method="GET" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">Search</label>
+        {{ form.q(class="form-control form-control-sm", placeholder="Search title or description...") }}
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-semibold">Status</label>
+        {{ form.status(class="form-select form-select-sm") }}
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-semibold">Category</label>
+        {{ form.category(class="form-select form-select-sm") }}
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-semibold">Priority</label>
+        {{ form.priority(class="form-select form-select-sm") }}
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-sm flex-fill">
+          <i class="bi bi-funnel me-1"></i>Filter
+        </button>
+        <a href="{{ url_for('user.complaints') }}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-x"></i>
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Complaints Table -->
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    {% if pagination.items %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th width="50">#</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in pagination.items %}
+            <tr>
+              <td class="text-muted">{{ c.id }}</td>
+              <td>
+                <a href="{{ url_for('user.view_complaint', complaint_id=c.id) }}"
+                   class="fw-semibold text-dark text-decoration-none">
+                  {{ c.title | truncate(55) }}
+                </a>
+              </td>
+              <td><span class="badge bg-light text-dark border">{{ c.category }}</span></td>
+              <td><span class="badge bg-{{ c.priority_badge }}">{{ c.priority }}</span></td>
+              <td><span class="badge rounded-pill bg-{{ c.status_badge }}">{{ c.status }}</span></td>
+              <td class="text-muted small">{{ c.created_at.strftime('%d %b %Y') }}</td>
+              <td class="text-center">
+                <div class="d-flex gap-1 justify-content-center">
+                  <a href="{{ url_for('user.view_complaint', complaint_id=c.id) }}"
+                     class="btn btn-sm btn-outline-secondary" title="View">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  {% if c.is_editable() %}
+                    <a href="{{ url_for('user.edit_complaint', complaint_id=c.id) }}"
+                       class="btn btn-sm btn-outline-primary" title="Edit">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <button class="btn btn-sm btn-outline-danger"
+                            onclick="confirmDelete({{ c.id }}, '{{ c.title|e }}')" title="Delete">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      {% if pagination.pages > 1 %}
+        <div class="d-flex justify-content-between align-items-center px-3 py-2 border-top">
+          <small class="text-muted">
+            Showing {{ pagination.items|length }} of {{ pagination.total }} complaints
+          </small>
+          <nav>
+            <ul class="pagination pagination-sm mb-0">
+              {% if pagination.has_prev %}
+                <li class="page-item">
+                  <a class="page-link" href="{{ url_for('user.complaints', page=pagination.prev_num, **request.args) }}">«</a>
+                </li>
+              {% endif %}
+              {% for p in pagination.iter_pages() %}
+                {% if p %}
+                  <li class="page-item {% if p == pagination.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('user.complaints', page=p, **request.args) }}">{{ p }}</a>
+                  </li>
+                {% else %}
+                  <li class="page-item disabled"><span class="page-link">…</span></li>
+                {% endif %}
+              {% endfor %}
+              {% if pagination.has_next %}
+                <li class="page-item">
+                  <a class="page-link" href="{{ url_for('user.complaints', page=pagination.next_num, **request.args) }}">»</a>
+                </li>
+              {% endif %}
+            </ul>
+          </nav>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-search display-4 d-block mb-3"></i>
+        <p>No complaints found matching your filters.</p>
+        <a href="{{ url_for('user.complaints') }}" class="btn btn-sm btn-outline-secondary me-2">Clear Filters</a>
+        <a href="{{ url_for('user.create_complaint') }}" class="btn btn-sm btn-primary">Submit Complaint</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Delete confirm modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h6 class="modal-title fw-bold text-danger"><i class="bi bi-trash me-2"></i>Delete Complaint</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0 small">Are you sure you want to delete: <strong id="deleteTitle"></strong>?</p>
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteForm" method="POST">
+          {{ form.hidden_tag() }}
+          <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function confirmDelete(id, title) {
+  document.getElementById('deleteTitle').textContent = title;
+  document.getElementById('deleteForm').action = '/complaints/' + id + '/delete';
+  new bootstrap.Modal(document.getElementById('deleteModal')).show();
+}
+</script>
+{% endblock %}

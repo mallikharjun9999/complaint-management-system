@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center mb-4">
+      <a href="{{ url_for('admin.all_complaints') }}" class="btn btn-sm btn-outline-secondary me-3">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <div>
+        <h4 class="fw-bold mb-0">Manage Complaint #{{ complaint.id }}</h4>
+        <p class="text-muted small mb-0">Submitted by {{ complaint.author.username }} on {{ complaint.created_at.strftime('%d %B %Y') }}</p>
+      </div>
+    </div>
+
+    <!-- Complaint details card -->
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h5 class="fw-bold mb-0">{{ complaint.title }}</h5>
+          <span class="badge rounded-pill bg-{{ complaint.status_badge }} ms-2">{{ complaint.status }}</span>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mb-3">
+          <span class="badge bg-light text-dark border"><i class="bi bi-tag me-1"></i>{{ complaint.category }}</span>
+          <span class="badge bg-{{ complaint.priority_badge }}"><i class="bi bi-flag me-1"></i>{{ complaint.priority }}</span>
+          <span class="badge bg-light text-dark border"><i class="bi bi-person me-1"></i>{{ complaint.author.username }}</span>
+          <span class="badge bg-light text-dark border"><i class="bi bi-envelope me-1"></i>{{ complaint.author.email }}</span>
+        </div>
+        <h6 class="fw-semibold text-muted text-uppercase small">Description</h6>
+        <p style="white-space: pre-wrap;" class="mb-0">{{ complaint.description }}</p>
+      </div>
+    </div>
+
+    <!-- Admin update form -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white py-3">
+        <h6 class="fw-bold mb-0"><i class="bi bi-pencil-square me-2 text-primary"></i>Update Complaint</h6>
+      </div>
+      <div class="card-body">
+        <form method="POST">
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            {{ form.status.label(class="form-label fw-semibold") }}
+            {{ form.status(class="form-select" + (" is-invalid" if form.status.errors else "")) }}
+            {% for err in form.status.errors %}
+              <div class="invalid-feedback">{{ err }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-4">
+            {{ form.admin_notes.label(class="form-label fw-semibold") }}
+            {{ form.admin_notes(class="form-control" + (" is-invalid" if form.admin_notes.errors else ""),
+               rows=4, placeholder="Add notes or resolution details visible to the user...") }}
+            {% for err in form.admin_notes.errors %}
+              <div class="invalid-feedback">{{ err }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="d-flex gap-2">
+            {{ form.submit(class="btn btn-primary px-4") }}
+            <a href="{{ url_for('admin.all_complaints') }}" class="btn btn-outline-secondary px-4">Cancel</a>
+            <form method="POST" action="{{ url_for('admin.delete_complaint', complaint_id=complaint.id) }}"
+                  class="ms-auto" onsubmit="return confirm('Delete this complaint permanently?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+              <button type="submit" class="btn btn-outline-danger">
+                <i class="bi bi-trash me-1"></i>Delete
+              </button>
+            </form>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

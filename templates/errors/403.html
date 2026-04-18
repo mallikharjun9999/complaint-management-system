@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+  <div class="display-1 fw-bold text-danger mb-3">403</div>
+  <h3 class="fw-bold">Access Forbidden</h3>
+  <p class="text-muted mb-4">You don't have permission to access this page.</p>
+  <a href="javascript:history.back()" class="btn btn-outline-secondary me-2">Go Back</a>
+  <a href="{{ url_for('user.index') }}" class="btn btn-primary">Home</a>
+</div>
+{% endblock %}
